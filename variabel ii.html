@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+<title>II. Fasilitas Sanitasi</title>
+
+<style>
+    /* --- gaya sama dengan Variabel I --- */
+    body { font-family: Arial; margin:20px; }
+    table { width:100%; border-collapse:collapse; margin-top:20px; }
+    th, td { border:1px solid #444; padding:6px; vertical-align:top; }
+    th { background:#f0f0f0; }
+    .section-title { background:#d4ffe0; font-weight:bold; text-transform:uppercase; }
+    .total { margin-top:20px; font-size:20px; font-weight:bold; }
+
+    /* Tombol kembali (sama dengan I) */
+    .back-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    .back-btn:hover {
+        background-color: #0056b3;
+    }
+
+    /* teks nilai kecil agar rapi */
+    .nilai-label { margin-left:6px; font-weight:600; }
+
+    /* ================================
+       RESPONSIVE UNTUK HP (≤ 600px)
+       ================================ */
+    @media screen and (max-width: 600px) {
+
+        body {
+            margin: 10px;
+            font-size: 14px;
+        }
+
+        table {
+            font-size: 12px;
+        }
+
+        th, td {
+            padding: 4px;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        /* Tombol kembali memenuhi layar */
+        .back-btn {
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            padding: 10px;
+        }
+
+        /* Tabel dibungkus scroll horizontal agar tidak melar */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← Kembali ke Menu Penilaian</a>
+
+<h2>II. Fasilitas Sanitasi</h2>
+
+<div class="table-wrapper">
+<table>
+<tr>
+    <th>No</th>
+    <th>Variabel</th>
+    <th>Bobot</th>
+    <th>Komponen Penilaian</th>
+    <th>Nilai</th>
+    <th>Skor</th>
+</tr>
+
+<!-- 1. Penyediaan Air -->
+<tr>
+    <td>1</td>
+    <td>Penyediaan Air</td>
+    <td>8</td>
+    <td>[1] Tersedia dalam jumlah cukup</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="6"><span class="nilai-label">6</span></label></td>
+    <td class="skor"></td>
+</tr>
+<tr>
+    <td></td><td></td><td>8</td>
+    <td>[2] Memenuhi persyaratan fisik</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="4"><span class="nilai-label">4</span></label></td>
+    <td class="skor"></td>
+</tr>
+
+<!-- 2. Pembuangan Air Limbah -->
+<tr>
+    <td>2</td>
+    <td>Pembuangan Air Limbah</td>
+    <td>6</td>
+    <td>[1] Air limbah mengalir dengan lancar</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="6"><span class="nilai-label">6</span></label></td>
+    <td class="skor"></td>
+</tr>
+<tr>
+    <td></td><td></td><td>6</td>
+    <td>[2] Saluran limbah sistem tertutup, kedap air</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="4"><span class="nilai-label">4</span></label></td>
+    <td class="skor"></td>
+</tr>
+
+<!-- 3. Toilet -->
+<tr>
+    <td>3</td>
+    <td>Toilet</td>
+    <td>6</td>
+    <td>[1] Bersih dan tidak berbau</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="5"><span class="nilai-label">5</span></label></td>
+    <td class="skor"></td>
+</tr>
+<tr>
+    <td></td><td></td><td>6</td>
+    <td>[2] Lantai kedap air, tidak licin, miring ke arah pembuangan</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="3"><span class="nilai-label">3</span></label></td>
+    <td class="skor"></td>
+</tr>
+<tr>
+    <td></td><td></td><td>6</td>
+    <td>[3] Toilet pria dan wanita terpisah</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="2"><span class="nilai-label">2</span></label></td>
+    <td class="skor"></td>
+</tr>
+
+<!-- 4. Pembuangan Sampah -->
+<tr>
+    <td>4</td>
+    <td>Pembuangan Sampah</td>
+    <td>6</td>
+    <td>[1] Tersedia dalam jumlah yang cukup</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="4"><span class="nilai-label">4</span></label></td>
+    <td class="skor"></td>
+</tr>
+<tr>
+    <td></td><td></td><td>6</td>
+    <td>[2] Tempat sampah kuat, kedap air, dan dengan penutup</td>
+    <td><label><input type="checkbox" class="nilai" data-nilai="6"><span class="nilai-label">6</span></label></td>
+    <td class="skor"></td>
+</tr>
+
+</table>
+</div>
+
+<div class="total">
+    TOTAL SKOR VARIABEL II: <span id="totalSkor">0</span><br>
+    PERSENTASE: <span id="persen">0</span>%<br>
+    STATUS: <span id="status">-</span>
+</div>
+
+<script>
+function hitung() {
+    let total = 0;
+
+    document.querySelectorAll("table tr").forEach(row => {
+        let cb = row.querySelector(".nilai");
+        let bobotCell = row.children[2];
+        let skorCell = row.querySelector(".skor");
+
+        if (cb && bobotCell && skorCell) {
+            let nilai = cb.checked ? parseFloat(cb.dataset.nilai) : 0;
+            let bobot = parseFloat(bobotCell.textContent) || 0;
+            let hasil = nilai * bobot;
+
+            skorCell.textContent = hasil > 0 ? hasil : "";
+            total += hasil;
+        }
+    });
+
+    document.getElementById("totalSkor").textContent = total;
+
+    const PEMBAGI = 260;
+    let persen = PEMBAGI > 0 ? (total / PEMBAGI) * 100 : 0;
+    document.getElementById("persen").textContent = persen.toFixed(2);
+
+    let statusEl = document.getElementById("status");
+    statusEl.style.color = "";
+    statusEl.textContent = persen >= 75 ? "LAIK SEHAT" : "TIDAK LAIK SEHAT";
+}
+
+document.querySelectorAll(".nilai").forEach(el => el.addEventListener("change", hitung));
+window.addEventListener("load", hitung);
+</script>
+
+</body>
+</html>

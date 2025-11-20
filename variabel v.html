@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>V. Lain-Lain</title>
+
+<style>
+    body { 
+        font-family: Arial; 
+        margin:20px;
+        max-width:100%;
+    }
+
+    /* === RESPONSIF HP === */
+    @media screen and (max-width: 600px) {
+        body { 
+            margin:10px; 
+            font-size:14px; 
+        }
+        h2 { 
+            font-size:18px; 
+        }
+        table { 
+            font-size:13px; 
+        }
+        .back-btn {
+            font-size:14px;
+            padding:6px 10px;
+        }
+    }
+
+    /* Supaya tabel dapat discroll di HP */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table { 
+        width:100%; 
+        border-collapse:collapse; 
+        margin-top:20px; 
+        min-width:700px;
+    }
+
+    th, td {
+        border:1px solid #444;
+        padding:6px;
+        vertical-align:top;
+    }
+
+    th { background:#f0f0f0; }
+
+    .section-title {
+        background:#d4ffe0;
+        font-weight:bold;
+        text-transform:uppercase;
+    }
+
+    .total {
+        margin-top:20px;
+        font-size:18px;
+        font-weight:bold;
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .back-btn:hover { background-color:#0056b3; }
+
+    .nilai-label { margin-left:6px; font-weight:600; }
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← Kembali ke Menu Penilaian</a>
+
+<h2>V. Lain-Lain</h2>
+
+<div class="table-wrapper">
+<table>
+<tr>
+    <th>No</th>
+    <th>Variabel</th>
+    <th>Bobot</th>
+    <th>Komponen Penilaian</th>
+    <th>Nilai</th>
+    <th>Skor</th>
+</tr>
+
+<!-- ======================= BAGIAN V – LAIN-LAIN ======================= -->
+
+<tr>
+    <td>1</td>
+    <td>KOTAK P3K</td>
+    <td>4</td>
+    <td>[1] Tersedia min 1 kotak P3K yang berisi obat-obatan sederhana</td>
+    <td>
+        <label>
+            <input type="checkbox" class="nilai" data-nilai="10">
+            <span class="nilai-label">10</span>
+        </label>
+    </td>
+    <td class="skor"></td>
+</tr>
+
+</table>
+</div>
+
+<div class="total">
+    TOTAL SKOR VARIABEL V: <span id="totalSkor">0</span><br>
+    PERSENTASE: <span id="persen">0</span>%<br>
+    STATUS: <span id="status">-</span>
+</div>
+
+<script>
+function hitung() {
+    let total = 0;
+
+    document.querySelectorAll("tr").forEach(row => {
+        let cb = row.querySelector(".nilai");
+        let bobotCell = row.children[2];
+        let skorCell = row.querySelector(".skor");
+
+        if (cb && bobotCell && skorCell) {
+            let nilai = cb.checked ? parseFloat(cb.dataset.nilai) : 0;
+            let bobot = parseFloat(bobotCell.textContent) || 0;
+            let hasil = nilai * bobot;
+
+            skorCell.textContent = hasil > 0 ? hasil : "";
+            total += hasil;
+        }
+    });
+
+    document.getElementById("totalSkor").textContent = total;
+
+    // PEMBAGI TOTAL
+    const PEMBAGI = 40;
+
+    let persen = (total / PEMBAGI) * 100;
+    document.getElementById("persen").textContent = persen.toFixed(2);
+
+    document.getElementById("status").textContent =
+        persen >= 75 ? "LAIK SEHAT" : "TIDAK LAIK SEHAT";
+}
+
+document.querySelectorAll(".nilai").forEach(el => el.addEventListener("change", hitung));
+window.addEventListener("load", hitung);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>III. Alat Kerja dan Bahan</title>
+
+<style>
+    body { 
+        font-family: Arial; 
+        margin:20px; 
+        max-width:100%;
+    }
+
+    /* --- AGAR HP RESPONSIF --- */
+    @media screen and (max-width: 600px) {
+        body { 
+            margin:10px; 
+            font-size:14px;
+        }
+        h2 {
+            font-size:18px;
+        }
+        table {
+            font-size:13px;
+        }
+        .back-btn {
+            font-size:14px;
+            padding:6px 10px;
+        }
+    }
+
+    /* Container agar tabel bisa discroll di HP */
+    .table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    table { 
+        width:100%; 
+        border-collapse:collapse; 
+        margin-top:20px; 
+        min-width:700px; /* agar kolom tidak menumpuk */
+    }
+
+    th, td { 
+        border:1px solid #444; 
+        padding:6px; 
+        vertical-align:top; 
+    }
+
+    th { background:#f0f0f0; }
+
+    .section-title { 
+        background:#d4ffe0; 
+        font-weight:bold; 
+        text-transform:uppercase;
+    }
+
+    .total { 
+        margin-top:20px; 
+        font-size:18px; 
+        font-weight:bold; 
+    }
+
+    .back-btn {
+        display:inline-block;
+        padding:8px 14px;
+        background:#007bff;
+        color:white;
+        border-radius:6px;
+        text-decoration:none;
+        font-size:15px;
+        font-weight:600;
+        margin-bottom:15px;
+    }
+
+    .back-btn:hover { background:#0056b3; }
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back-btn">← Kembali ke Menu Penilaian</a>
+
+<h2>III. Alat Kerja dan Bahan</h2>
+
+<div class="table-wrapper">
+<table>
+<tr>
+    <th>No</th>
+    <th>Variabel</th>
+    <th>Bobot</th>
+    <th>Komponen Penilaian</th>
+    <th>Nilai</th>
+    <th>Skor</th>
+</tr>
+
+<!-- ================= A. ALAT KERJA ================= -->
+<tr><td colspan="6" class="section-title">A. ALAT KERJA</td></tr>
+
+<tr>
+    <td>1</td>
+    <td>Alat yang berhubungan dengan kulit</td>
+    <td>10</td>
+    <td>[1] Sisir selalu dalam keadaan bersih dan baik</td>
+    <td><input type="checkbox" class="nilai" data-nilai="4"> 4</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>10</td>
+    <td>[2] Gunting selalu dalam keadaan bersih dan baik</td>
+    <td><input type="checkbox" class="nilai" data-nilai="2"> 2</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>10</td>
+    <td>[3] Mesin cukur selalu dalam keadaan bersih</td>
+    <td><input type="checkbox" class="nilai" data-nilai="2"> 2</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>10</td>
+    <td>[4] Tempat bedak dan sabun dalam keadaan bersih dan baik</td>
+    <td><input type="checkbox" class="nilai" data-nilai="2"> 2</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Handuk</td>
+    <td>10</td>
+    <td>[1] Bersih</td>
+    <td><input type="checkbox" class="nilai" data-nilai="6"> 6</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>10</td>
+    <td>[2] Tersedia dalam jumlah cukup (1 orang : 1 handuk)</td>
+    <td><input type="checkbox" class="nilai" data-nilai="2"> 2</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>10</td>
+    <td>[3] 20 – 39% jumlah karyawan memiliki</td>
+    <td><input type="checkbox" class="nilai" data-nilai="2"> 2</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>Kain Penutup</td>
+    <td>8</td>
+    <td>[1] Bersih</td>
+    <td><input type="checkbox" class="nilai" data-nilai="4"> 4</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>8</td>
+    <td>[2] Berwarna putih/terang</td>
+    <td><input type="checkbox" class="nilai" data-nilai="3"> 3</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>8</td>
+    <td>[3] Tersedia dalam jumlah cukup</td>
+    <td><input type="checkbox" class="nilai" data-nilai="3"> 3</td>
+    <td class="skor"></td>
+</tr>
+
+<!-- ================= B. BAHAN-Bahan ================= -->
+<tr><td colspan="6" class="section-title">B. BAHAN-BAHAN</td></tr>
+
+<tr>
+    <td>B</td>
+    <td>Bahan-bahan</td>
+    <td>7</td>
+    <td>[1] Pisau, gunting didesinfeksi larutan kimia/air panas</td>
+    <td><input type="checkbox" class="nilai" data-nilai="6"> 6</td>
+    <td class="skor"></td>
+</tr>
+
+<tr>
+    <td></td><td></td><td>7</td>
+    <td>[2] Kosmetik/wangi-wangian diperoleh dari sumber terpercaya</td>
+    <td><input type="checkbox" class="nilai" data-nilai="4"> 4</td>
+    <td class="skor"></td>
+</tr>
+
+</table>
+</div>
+
+<div class="total">
+    TOTAL SKOR VARIABEL III: <span id="totalSkor">0</span><br>
+    PERSENTASE: <span id="persen">0</span>%<br>
+    STATUS: <span id="status">-</span>
+</div>
+
+<script>
+function hitung() {
+    let total = 0;
+
+    document.querySelectorAll("tr").forEach(row => {
+        let cb = row.querySelector(".nilai");
+        let bobot = row.children[2];
+        let skor = row.querySelector(".skor");
+
+        if (cb && bobot && skor) {
+            let nilai = cb.checked ? parseFloat(cb.dataset.nilai) : 0;
+            let bobotNilai = parseFloat(bobot.textContent);
+            let hasil = nilai * bobotNilai;
+
+            skor.textContent = hasil > 0 ? hasil : "";
+            total += hasil;
+        }
+    });
+
+    document.getElementById("totalSkor").textContent = total;
+
+    const PEMBAGI = 350;
+    let persen = PEMBAGI > 0 ? (total / PEMBAGI) * 100 : 0;
+    document.getElementById("persen").textContent = persen.toFixed(2);
+
+    document.getElementById("status").textContent = 
+        persen >= 75 ? "LAIK SEHAT" : "TIDAK LAIK SEHAT";
+}
+
+document.querySelectorAll(".nilai").forEach(el =>
+    el.addEventListener("change", hitung)
+);
+</script>
+
+</body>
+</html>

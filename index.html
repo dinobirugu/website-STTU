@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian Pemeriksaan Kesehatan Salon</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", Arial, sans-serif;
+            background: linear-gradient(135deg, #b7e3ff, #e6f3ff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* HEADER */
+        header {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(12px);
+            padding: 35px 10px 25px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            animation: slideDown 0.9s ease;
+        }
+
+        /* LOGO MEMANJANG BESAR */
+        .logo-banner {
+            width: 320px;      /* ukuran lebih besar dan memanjang */
+            max-width: 80%;
+            height: auto;      /* biar rasio tetap bagus */
+            margin-bottom: 12px;
+            animation: fadeIn 1.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        header h1 {
+            margin: 0;
+            color: #1d3557;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .menu-box {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 18px rgba(0,0,0,0.1);
+            animation: fadeUp 1.3s ease;
+        }
+
+        @keyframes fadeUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .menu-box h2 {
+            text-align: center;
+            color: #1d3557;
+            margin-bottom: 25px;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-list li {
+            margin: 15px 0;
+        }
+
+        .menu-list a {
+            display: block;
+            background: #1d3557;
+            padding: 14px 20px;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: 0.25s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-list a:hover {
+            background: #457b9d;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px;
+            color: #1d3557;
+            opacity: 0.8;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 600px) {
+            .logo-banner {
+                width: 230px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <!-- LOGO MEMANJANG -->
+    <img src="Images/LOGO POLTEK 2.png" class="logo-banner" alt="Logo">
+
+    <h1>PENILAIAN INSPEKSI SANITASI SALON/PANGKAS RAMBUT</h1>
+</header>
+
+<div class="container">
+    <div class="menu-box">
+        <h2>Menu Penilaian</h2>
+
+        <ul class="menu-list">
+            <li><a href="variabel i.html">I. Persyaratan Kesehatan & Lingkungan Bangunan</a></li>
+            <li><a href="variabel ii.html">II. Fasilitas Sanitasi</a></li>
+            <li><a href="variabel iii.html">III. Alat Kerja & Bahan</a></li>
+            <li><a href="variabel iv.html">IV. Karyawan</a></li>
+            <li><a href="variabel v.html">V. Lain-lain</a></li>
+        </ul>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 Penilaian STTU
+</footer>
+
+</body>
+</html>
